@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Contador de hundimientos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bahiana&family=IM+Fell+English&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <h1>Contador de hundimientos</h1>
+    <p>Barcos a pique, bestias cazadas y grumetes al agua: todo queda en la bitácora.</p>
+    <svg class="batalla" viewBox="0 0 360 100" aria-hidden="true">
+      <g transform="translate(62 78)"><g class="ganador"><g class="mecer">
+          <path class="casco" d="M-34-12h13l3 4h36l5-6h13l-8 20h-54z"/>
+          <path class="cubierta-barco" d="M-31-4h60"/>
+          <path class="palo" d="M-12-8v-46M14-8v-56M29-11l16-9"/>
+          <path class="vela" d="M-25-48q15 4 26 0q-5 15 1 30q-14-5-27 0q6-15 0-30z"/>
+          <path class="vela" d="M0-58q17 5 29 0q-6 19 1 38q-15-6-30 0q7-19 0-38z"/>
+          <path class="bandera" d="M14-64l-15 3l15 6z"/>
+      </g></g></g>
+      <g transform="translate(298 78) scale(-1 1)"><g class="perdedor"><g class="mecer otro">
+          <path class="casco" d="M-34-12h13l3 4h36l5-6h13l-8 20h-54z"/>
+          <path class="cubierta-barco" d="M-31-4h60"/>
+          <path class="palo" d="M-12-8v-46M14-8v-56M29-11l16-9"/>
+          <path class="vela" d="M-25-48q15 4 26 0q-5 15 1 30q-14-5-27 0q6-15 0-30z"/>
+          <path class="vela" d="M0-58q17 5 29 0q-6 19 1 38q-15-6-30 0q7-19 0-38z"/>
+          <path class="bandera" d="M14-64l-15 3l15 6z"/>
+      </g></g></g>
+      <g transform="translate(102 70)"><g class="bala bala-a"><circle r="2.6"/></g></g>
+      <g transform="translate(258 70)"><g class="bala bala-b"><circle r="2.6"/></g></g>
+      <g transform="translate(102 70)"><path class="fogonazo fogonazo-a" d="M-3 0l5-6l1 4l8 2l-8 2l-1 4z"/></g>
+      <g transform="translate(258 70) scale(-1 1)"><path class="fogonazo fogonazo-b" d="M-3 0l5-6l1 4l8 2l-8 2l-1 4z"/></g>
+      <g transform="translate(286 68)"><path class="impacto impacto-a" d="M0-13l3 8l9-4l-5 8l7 5l-10 1l1 9l-6-7l-7 6l2-9l-9-3l9-3l-3-9l7 6z"/></g>
+      <g transform="translate(74 68)"><path class="impacto impacto-b" d="M0-13l3 8l9-4l-5 8l7 5l-10 1l1 9l-6-7l-7 6l2-9l-9-3l9-3l-3-9l7 6z"/></g>
+      <path class="ola ola-1" d="M-720 80q20-5 40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0t40 0V100H-720z"/>
+      <path class="ola ola-2" d="M-720 88q15-5 30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0t30 0V100H-720z"/>
+    </svg>
+  </header>
+
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+  <noscript><p class="aviso">Activa JavaScript para usar el contador.</p></noscript>
+
+  <main class="cubierta">
+    <div class="columna">
+      <section aria-labelledby="t-barcos">
+        <h2 id="t-barcos">Barcos hundidos</h2>
+        <ul id="barcos"></ul>
+      </section>
+      <section aria-labelledby="t-monstruos">
+        <h2 id="t-monstruos">Monstruos</h2>
+        <ul id="monstruos"></ul>
+      </section>
+    </div>
+
+    <div class="columna">
+      <section aria-labelledby="t-propio">
+        <h2 id="t-propio">Mi barco</h2>
+        <ul id="propio"></ul>
+      </section>
+      <section aria-labelledby="t-piratas">
+        <h2 id="t-piratas">Caídas por la borda</h2>
+        <form id="alta" novalidate>
+          <label for="nombre">Nombre del pirata</label>
+          <div class="alta">
+            <input id="nombre" maxlength="30" autocomplete="off" aria-describedby="error">
+            <button class="principal">Añadir pirata</button>
+          </div>
+          <p class="error" id="error" aria-live="polite"></p>
+        </form>
+        <p class="vacio" id="vacio">Aún no hay tripulación. Añade un pirata para contar sus caídas.</p>
+        <ul id="piratas"></ul>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <button id="exportar" type="button">Exportar bitácora</button>
+    <button class="peligro" id="reiniciar" type="button">Reiniciar contadores</button>
+  </footer>
+</div>
+
+<dialog id="dialogo" aria-labelledby="d-titulo" aria-describedby="d-texto">
+  <form method="dialog">
+    <h2 id="d-titulo"></h2>
+    <p id="d-texto"></p>
+    <div class="acciones">
+      <button value="cancelar" autofocus>Cancelar</button>
+      <button value="confirmar" class="peligro" id="d-confirmar"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="js/app.js"></script>
+</body>
+</html>
